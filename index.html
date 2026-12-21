@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Segretaria</title>
+<meta name="claude:search" content="Segretaria è un assistente personale vocale in italiano installabile su smartphone. Si dettano gli impegni (“ricordami di chiamare Marco domani alle 10”) e l’app li mette in agenda e li ricorda con allarme, vibrazione e voce. Aspetto: agenda con microfono grande, tema chiaro e scuro. Simile a un’agenda con promemoria vocali.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e4572e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Segretaria">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2330;--mute:#6b7280;--acc:#e4572e;--acc2:#1f6f78;--line:#e6e1d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1b212b;--ink:#eef1f5;--mute:#98a2b3;--acc:#ff7a52;--acc2:#4fb3bd;--line:#2a3240;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161d;--card:#1b212b;--ink:#eef1f5;--mute:#98a2b3;--acc:#ff7a52;--acc2:#4fb3bd;--line:#2a3240;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+header{padding:14px 16px 8px}
+h1{margin:0 0 8px;font-size:24px;letter-spacing:-.3px}
+h1 span{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip,select{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--mute);border-radius:99px;padding:6px 11px}
+.chip.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+#tip{margin:6px 16px 0;padding:9px 12px;background:var(--card);border:1px dashed var(--acc2);border-radius:12px;font-size:13px;display:flex;gap:8px;align-items:center}
+#tip button{margin-left:auto}
+main{flex:1;overflow:auto;padding:4px 16px 12px}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mute);margin:16px 0 6px}
+h3.late{color:var(--acc)}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 8px;margin-bottom:7px}
+.it.dn .tx b{text-decoration:line-through;color:var(--mute)}
+.ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc2);background:none;color:var(--acc2);font-size:15px;flex:none}
+.dn .ck{background:var(--acc2);color:#fff}
+.tx{flex:1;min-width:0}
+.tx b{display:block;overflow-wrap:anywhere}
+.tx span{font-size:13px;color:var(--mute)}
+.x{background:none;border:0;color:var(--mute);font-size:18px;padding:6px}
+.empty{text-align:center;color:var(--mute);margin:40px 10px}
+.empty em{display:block;margin-top:8px;font-style:normal;color:var(--ink)}
+.dock{padding:8px 16px 12px;background:var(--bg);border-top:1px solid var(--line);text-align:center}
+#live{min-height:22px;font-size:14px;color:var(--acc2);margin-bottom:4px}
+#mic{width:76px;height:76px;border-radius:50%;border:0;font-size:34px;color:#fff;background:var(--acc);box-shadow:0 6px 18px rgba(228,87,46,.4);margin-bottom:10px}
+#mic.on{animation:p 1s infinite;background:var(--acc2)}
+@keyframes p{50%{transform:scale(1.1)}}
+#f{display:flex;gap:8px}
+#txt{flex:1;font:inherit;padding:11px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+#plus{width:44px;border-radius:50%;border:0;background:var(--acc2);color:#fff;font-size:22px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20;padding:0}
+.ov[hidden]{display:none}
+.card{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.card h2{margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}
+label input,label select{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:8px;margin-top:6px}
+.btns button{flex:1;font:inherit;font-weight:600;padding:12px;border-radius:12px;border:0}
+.pri{background:var(--acc);color:#fff}.ghost{background:var(--bg);color:var(--ink)}.danger{background:none;color:var(--acc)}
+#al{align-items:center;padding:20px}
+#al .card{border-radius:22px;text-align:center;animation:p .8s infinite}
+#al .big{font-size:44px}
+#al h2{font-size:24px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 14px;border-radius:12px;font-size:14px;display:flex;gap:10px;align-items:center;z-index:30}
+#toast[hidden]{display:none}
+#toast button{margin-left:auto;background:none;border:0;color:var(--acc);font-weight:700;font:inherit}
+</style>
+</head>
+<body>
+<header>
+<h1>Segreta<span>ria</span></h1>
+<div class="chips">
+<button class="chip" id="cv">Voce</button>
+<button class="chip" id="cn">Notifiche</button>
+<button class="chip" id="cw">Schermo acceso</button>
+<select id="dr" aria-label="Promemoria predefinito"></select>
+<button class="chip" id="inst" hidden>Installa</button>
+</div>
+</header>
+<div id="tip" hidden><span id="tipt"></span><button class="x" id="tipx">✕</button></div>
+<main id="list"></main>
+<div class="dock">
+<div id="live"></div>
+<button id="mic" aria-label="Parla">🎙️</button>
+<form id="f"><input id="txt" placeholder="Scrivi o detta un impegno…" autocomplete="off"><button type="button" id="plus" aria-label="Aggiungi a mano">＋</button></form>
+</div>
+<div id="toast" hidden><span id="tm"></span><button id="tu" hidden>Annulla</button></div>
+
+<div class="ov" id="sh" hidden><form class="card" id="sf"><h2 id="sht">Nuovo impegno</h2>
+<label>Cosa<input id="st" required></label>
+<div class="two"><label>Data<input type="date" id="sd" required></label><label>Ora<input type="time" id="sm" required></label></div>
+<label>Promemoria<select id="sr"></select></label>
+<div class="btns"><button type="button" class="ghost" id="sx">Chiudi</button><button type="button" class="danger" id="sdl" hidden>Elimina</button><button class="pri">Salva</button></div></form></div>
+
+<div class="ov" id="al" hidden><div class="card"><div class="big">⏰</div><h2 id="at"></h2><p id="ab" style="color:var(--mute)"></p>
+<div class="btns"><button class="ghost" id="asn">Rimanda 10 min</button><button class="pri" id="adn">Fatto</button></div></div></div>
+
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0"),K="segretaria.v1";
+const WD=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],MS=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const RO=[[0,"All’ora esatta"],[5,"5 min prima"],[10,"10 min prima"],[30,"30 min prima"],[60,"1 ora prima"],[1440,"1 giorno prima"]];
+let S={items:[],remind:10,voice:true,awake:false};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sameDay=(a,b)=>a.toDateString()===b.toDateString();
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,d.getHours(),d.getMinutes());
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+":"+pad(d.getMinutes())};
+function dayLabel(d){const n=new Date();return sameDay(d,n)?"Oggi":sameDay(d,addD(n,1))?"Domani":cap(WD[d.getDay()])+" "+d.getDate()+" "+MS[d.getMonth()]}
+const when=t=>dayLabel(new Date(t)).toLowerCase()+" alle "+hm(t);
+RO.forEach(([v,l])=>{["#dr","#sr"].forEach(s=>$(s).add(new Option(l,v)))});$("#dr").value=S.remind;
+$("#dr").onchange=()=>{S.remind=+$("#dr").value;save()};
+
+/* ---------- parser italiano ---------- */
+const NW={uno:1,una:1,un:1,due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,nove:9,dieci:10,undici:11,dodici:12,quindici:15,venti:20,trenta:30,quaranta:40};
+const NR="\\d{1,3}|"+Object.keys(NW).join("|"),R=(s,f)=>new RegExp(s.replace(/NR/g,NR),f),nv=s=>/^\d/.test(s)?+s:NW[s];
+const LEAD=/^(?:\s|ciao|ok|allora|senti|per favore|per piacere|segretaria|assistente)*(?:(?:ricordami|ricordamelo|ricorda|segnami|segna|aggiungi|metti|imposta|crea|inserisci|prendi nota|fissa|prenota)(?:\s+(?:in agenda|nell'agenda|un promemoria|un appuntamento|un impegno|promemoria|appuntamento|impegno))*|ho(?:\s+(?:un|una|da))?|devo|dovrei)\s*(?:di|che|per|:|-|,)?\s+/;
+function parse(raw){
+ let t=" "+raw.toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ")+" ";
+ const now=new Date(),td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),cut=re=>{const x=t.match(re);if(x)t=t.replace(re," ");return x};
+ let x,remind=null,rel=null,d=null,h=null,mi=0,part=null,assumed=false;
+ if(x=cut(R("\\b(?:ricordamelo|ricordamene|avvisami|avvertimi)\\s+(?:con\\s+)?(?:(NR)\\s*'?\\s*(minut[oi]|or[ae])|mezz'?\\s?ora)\\s+prima\\b")))remind=x[1]?(/^or/.test(x[2])?nv(x[1])*60:nv(x[1])):30;
+ if(x=cut(R("\\b(?:tra|fra)\\s+(?:(NR)\\s*'?\\s*(minut[oi]|or[ae]|giorn[oi]|settiman[ae])|mezz'?\\s?ora)\\b"))){const n=x[1]?nv(x[1]):30,u=x[1]?x[2]:"min";rel=n*(/^or/.test(u)?36e5:/^giorn/.test(u)?864e5:/^sett/.test(u)?6048e5:6e4)}
+ if(rel===null){
+  if(cut(/\bdopodomani\b/))d=addD(td,2);
+  else if(cut(/\bdomani\b/))d=addD(td,1);
+  else if(x=cut(/\b(?:oggi|stasera|stamattina|stanotte|questa sera|questa mattina|questa notte|questo pomeriggio)\b/)){d=td;const w=x[0];part=/sera/.test(w)?"sera":/mattin/.test(w)?"mattina":/notte/.test(w)?"notte":/pomer/.test(w)?"pomeriggio":null}
+  else if(x=cut(/\b(\d{1,2})[\/-](\d{1,2})(?:[\/-](\d{2,4}))?(?=\s)/)){let y=x[3]?+x[3]:now.getFullYear();if(y<100)y+=2000;d=new Date(y,x[2]-1,+x[1]);if(!x[3]&&d<td)d=new Date(y+1,x[2]-1,+x[1])}
+  else if(x=cut(new RegExp("\\b(?:il\\s+)?(\\d{1,2}|primo)\\s+(?:di\\s+)?("+MS.join("|")+")(?:\\s+(\\d{4}))?(?=\\s)"))){const dd=x[1]==="primo"?1:+x[1],mo=MS.indexOf(x[2]);let y=x[3]?+x[3]:now.getFullYear();d=new Date(y,mo,dd);if(!x[3]&&d<td)d=new Date(y+1,mo,dd)}
+  else if(x=cut(/\b(?:(?:il|per|di)\s+)?(?:prossimo\s+)?(luned[iì]|marted[iì]|mercoled[iì]|gioved[iì]|venerd[iì]|sabato|domenica)(?:\s+prossimo)?(?=\s)/)){const wi=["dom","lun","mar","mer","gio","ven","sab"].indexOf(x[1].slice(0,3));d=addD(td,(wi-td.getDay()+7)%7||7)}
+  else if(x=cut(/\bil\s+(\d{1,2})(?![\d:.])(?=\s)/)){const dd=+x[1];d=new Date(now.getFullYear(),now.getMonth(),dd);if(d<td)d=new Date(now.getFullYear(),now.getMonth()+1,dd)}
+ }
+ if(x=cut(R("\\b(?:alle ore|alle|all'|ore)\\s*(NR)(?:\\s*[:.]\\s*(\\d{2})|\\s+e\\s+(\\d{1,2}|mezza|mezzo|un quarto|tre quarti)\\b)?"))){h=nv(x[1]);mi=x[2]?+x[2]:x[3]?({mezza:30,mezzo:30,"un quarto":15,"tre quarti":45}[x[3]]??+x[3]):0}
+ else if(x=cut(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/)){h=+x[1];mi=+x[2]}
+ else if(cut(/\bmezzogiorno\b/))h=12;
+ if(x=cut(/\b(?:(?:di|del|della|nel|nella|questa|questo)\s+)?(mattina|mattino|pomeriggio|sera|notte)\b/))part=part||(x[1][0]==="m"?"mattina":x[1]);
+ if(h!==null&&(h>23||mi>59))h=null;
+ if(h===null&&part&&rel===null)h={mattina:9,pomeriggio:15,sera:20,notte:22}[part];
+ else if(h!==null){if((part==="pomeriggio"||part==="sera")&&h<12)h+=12;else if(part==="notte"&&h>=6&&h<12)h+=12;else if(!part&&h>=1&&h<=6)h+=12}
+ if(d&&h===null&&rel===null){h=9;assumed=true}
+ let at=null;
+ if(rel!==null)at=new Date(Date.now()+rel);
+ else if(h!==null){const dd=d||td;at=new Date(dd.getFullYear(),dd.getMonth(),dd.getDate(),h,mi);if(!d&&at<=now)at=addD(at,1)}
+ t=t.trim();
+ for(let i=0;i<3;i++){t=t.replace(LEAD,"").replace(/(?:^|\s)(?:il|lo|la|alle|all'|di|del|della|in|a|entro|per|e|ore|alle ore)\s*$/,"").replace(/^(?:il|alle|di|e)\s+/,"").replace(/^[\s,.;:-]+|[\s,.;:-]+$/g,"")}
+ return{title:cap(t)||"Promemoria",at:at?+at:null,remind,assumed};
+}
+
+/* ---------- dati ---------- */
+const calc=i=>{const f=i.at-i.remind*6e4,n=Date.now();return f>n?f:i.at>n?i.at:null};
+function add(o){const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:o.title,at:o.at,remind:o.remind,done:false};it.fire=calc(it);S.items.push(it);save();render();return it}
+function render(){
+ const L=$("#list"),n=Date.now(),act=S.items.filter(i=>!i.done).sort((a,b)=>a.at-b.at),dn=S.items.filter(i=>i.done).sort((a,b)=>b.at-a.at);
+ const row=i=>`<div class="it${i.done?" dn":""}" data-id="${i.id}"><button class="ck" data-a="ck" aria-label="Fatto">✓</button><div class="tx" data-a="ed"><b>${esc(i.title)}</b><span>${hm(i.at)}${i.remind?" · 🔔 "+RO.find(r=>r[0]===i.remind)?.[1]??"":" · 🔔 all’ora"}</span></div><button class="x" data-a="del" aria-label="Elimina">✕</button></div>`;
+ const late=act.filter(i=>i.at<n-6e4),g={};act.filter(i=>i.at>=n-6e4).forEach(i=>{(g[dayLabel(new Date(i.at))]=g[dayLabel(new Date(i.at))]||[]).push(i)});
+ let h="";
+ if(late.length)h+=`<h3 class="late">In ritardo</h3>`+late.map(i=>row(i).replace("<span>",`<span>${dayLabel(new Date(i.at))} `)).join("");
+ for(const k in g)h+=`<h3>${esc(k)}</h3>`+g[k].map(row).join("");
+ if(dn.length)h+=`<h3>Completati</h3>`+dn.slice(0,15).map(row).join("");
+ L.innerHTML=h||`<div class="empty">Nessun impegno.<em>Premi il microfono e di’:<br>“Ricordami di chiamare Marco domani alle 10”<br>“Dentista venerdì alle 15 e 30”<br>“Tra mezz’ora spegni il forno”</em></div>`;
+}
+$("#list").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const el=b.closest(".it"),i=S.items.find(x=>x.id===el.dataset.id);if(!i)return;const a=b.dataset.a;
+ if(a==="ck"){i.done=!i.done;i.fire=i.done?null:calc(i);save();render()}
+ else if(a==="del"){S.items=S.items.filter(x=>x!==i);save();render()}
+ else openSheet(i,i.id)};
+$("#list").ondblclick=null;
+
+/* ---------- voce ---------- */
+let AC;const ctx=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}return AC};
+const beep=()=>{const a=ctx();if(!a)return;[0,.28,.56].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.16)})};
+function say(s){if(!S.voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang="it-IT";speechSynthesis.speak(u)}catch(e){}}
+let tt;function toast(m,undo){$("#tm").textContent=m;$("#tu").hidden=!undo;$("#tu").onclick=()=>{undo&&undo();$("#toast").hidden=true};$("#toast").hidden=false;clearTimeout(tt);tt=setTimeout(()=>$("#toast").hidden=true,7000)}
+const live=s=>$("#live").textContent=s||"";
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec,on=false;
+$("#mic").onclick=()=>{
+ ctx();if(!SR){toast("Dettatura non disponibile in questo browser: scrivi, oppure usa il microfono della tastiera.");return}
+ if(on){rec.stop();return}
+ rec=new SR();rec.lang="it-IT";rec.interimResults=true;let txt="";
+ rec.onstart=()=>{on=true;$("#mic").classList.add("on");live("Ti ascolto…")};
+ rec.onresult=e=>{txt="";for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;live("“"+txt+"”")};
+ rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed")toast("Permesso microfono negato: abilitalo nelle impostazioni del browser.")};
+ rec.onend=()=>{on=false;$("#mic").classList.remove("on");live("");if(txt.trim())handle(txt)};
+ try{rec.start()}catch(e){}};
+$("#f").onsubmit=e=>{e.preventDefault();const v=$("#txt").value;$("#txt").value="";handle(v)};
+$("#plus").onclick=()=>{const d=new Date();d.setHours(d.getHours()+1,0,0,0);openSheet({title:"",at:+d,remind:S.remind})};
+const QRE=/^(?:cosa|che cosa|che|quali|quanti|dimmi)\b.*\b(?:ho|impegni|agenda|appuntamenti)\b/;
+function ask(t){const o=/dopodomani/.test(t)?2:/domani/.test(t)?1:0,d=addD(new Date(),o),l=S.items.filter(i=>!i.done&&sameDay(new Date(i.at),d)).sort((a,b)=>a.at-b.at),w=["Oggi","Domani","Dopodomani"][o];
+ const s=l.length?`${w} hai ${l.length} ${l.length>1?"impegni":"impegno"}: `+l.map(i=>`${i.title} alle ${hm(i.at)}`).join(", "):`${w} non hai impegni.`;toast(s);say(s)}
+function handle(raw){raw=raw.trim();if(!raw)return;if(QRE.test(raw.toLowerCase()))return ask(raw.toLowerCase());
+ const p=parse(raw);
+ if(!p.at){const d=new Date();d.setHours(d.getHours()+1,0,0,0);openSheet({title:p.title,at:+d,remind:p.remind??S.remind});toast("Non ho capito quando: scegli data e ora.");say("Quando?");return}
+ const it=add({title:p.title,at:p.at,remind:p.remind??S.remind}),m=`${it.title} · ${when(it.at)}`;
+ toast("Aggiunto: "+m+(p.assumed?" (ore 9:00 predefinite)":""),()=>{S.items=S.items.filter(x=>x!==it);save();render()});say("Ok. "+m)}
+
+/* ---------- scheda modifica ---------- */
+let eid=null;
+function openSheet(o,id){eid=id||null;$("#sht").textContent=id?"Modifica impegno":"Nuovo impegno";const d=new Date(o.at);$("#st").value=o.title||"";$("#sd").value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$("#sm").value=hm(o.at);$("#sr").value=String(o.remind);$("#sdl").hidden=!id;$("#sh").hidden=false}
+$("#sx").onclick=()=>$("#sh").hidden=true;
+$("#sdl").onclick=()=>{S.items=S.items.filter(x=>x.id!==eid);save();$("#sh").hidden=true;render()};
+$("#sf").onsubmit=e=>{e.preventDefault();const[y,m,dd]=$("#sd").value.split("-").map(Number),[hh,mm]=$("#sm").value.split(":").map(Number),at=+new Date(y,m-1,dd,hh,mm),title=$("#st").value.trim()||"Promemoria",remind=+$("#sr").value;
+ if(eid){const i=S.items.find(x=>x.id===eid);if(i){Object.assign(i,{title,at,remind,done:false});i.fire=calc(i)}}else add({title,at,remind});
+ save();$("#sh").hidden=true;render()};
+
+/* ---------- promemoria ---------- */
+let q=[],cur=null,ring=null;
+function tick(){const n=Date.now();S.items.forEach(i=>{if(!i.done&&i.fire&&i.fire<=n&&!q.includes(i.id)&&!(cur&&cur.id===i.id))q.push(i.id)});nextAl();if(!$("#sh").hidden||cur)return;render()}
+function nextAl(){if(cur||!q.length)return;const i=S.items.find(x=>x.id===q.shift());if(!i||i.done)return nextAl();cur=i;i.fire=null;save();
+ const m=Math.round((i.at-Date.now())/6e4),w=m>1?`Tra ${m} minuti`:m>=-1?"Adesso":`In ritardo di ${-m} min`;
+ $("#at").textContent=i.title;$("#ab").textContent=`${w} · ${hm(i.at)}`;$("#al").hidden=false;
+ const go=()=>{beep();try{navigator.vibrate&&navigator.vibrate([400,150,400,150,400])}catch(e){}};go();ring=setInterval(go,3000);
+ say(`Promemoria: ${i.title}. ${w}`);
+ try{if(window.Notification&&Notification.permission==="granted")new Notification(i.title,{body:w+" · "+hm(i.at)})}catch(e){}}
+function endAl(fn){clearInterval(ring);try{speechSynthesis.cancel();navigator.vibrate&&navigator.vibrate(0)}catch(e){}fn&&fn(cur);cur=null;$("#al").hidden=true;save();render();nextAl()}
+$("#adn").onclick=()=>endAl(i=>{i.done=true});
+$("#asn").onclick=()=>endAl(i=>{i.fire=Date.now()+6e5});
+setInterval(tick,5000);
+
+/* ---------- impostazioni e installazione ---------- */
+const chips=()=>{$("#cv").classList.toggle("on",S.voice);$("#cw").classList.toggle("on",S.awake);$("#cn").classList.toggle("on",!!window.Notification&&Notification.permission==="granted")};
+$("#cv").onclick=()=>{S.voice=!S.voice;save();chips();toast(S.voice?"Risposte vocali attive":"Risposte vocali spente")};
+$("#cn").onclick=async()=>{if(!window.Notification){toast("Notifiche non supportate qui: userò allarme, vibrazione e voce.");return}try{await Notification.requestPermission()}catch(e){}chips()};
+let wl=null;async function wake(on){try{if(on)wl=await navigator.wakeLock.request("screen");else{wl&&wl.release();wl=null}}catch(e){S.awake=false;chips();toast("Schermo acceso non disponibile su questo dispositivo.")}}
+$("#cw").onclick=()=>{S.awake=!S.awake;save();chips();wake(S.awake)};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(S.awake)wake(true);tick()}});
+let dip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;$("#inst").hidden=false});
+$("#inst").onclick=()=>{if(dip){dip.prompt();dip=null;$("#inst").hidden=true}};
+const sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches,ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+let tipOff=false;try{tipOff=localStorage.getItem(K+".tip")}catch(e){}
+if(!sa&&!tipOff){$("#tipt").textContent=ios?"Per installarla: tocca Condividi, poi “Aggiungi alla schermata Home”.":"Per installarla: menu ⋮ del browser, poi “Installa app”.";$("#tip").hidden=false}
+$("#tipx").onclick=()=>{$("#tip").hidden=true;try{localStorage.setItem(K+".tip","1")}catch(e){}};
+(function(){try{const c=document.createElement("canvas");c.width=c.height=512;const x=c.getContext("2d"),g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,"#e4572e");g.addColorStop(1,"#1f6f78");x.fillStyle=g;x.fillRect(0,0,512,512);x.font="270px serif";x.textAlign="center";x.textBaseline="middle";x.fillText("🎙️",256,280);const u=c.toDataURL("image/png"),a=document.createElement("link");a.rel="apple-touch-icon";a.href=u;document.head.appendChild(a);
+ const m=document.createElement("link");m.rel="manifest";m.href=URL.createObjectURL(new Blob([JSON.stringify({name:"Segretaria",short_name:"Segretaria",display:"standalone",start_url:location.href,background_color:"#12161d",theme_color:"#e4572e",icons:[{src:u,sizes:"512x512",type:"image/png"}]})],{type:"application/manifest+json"}));document.head.appendChild(m)}catch(e){}})();
+chips();render();if(S.awake)wake(true);tick();
+</script>
+</body>
+</html>
